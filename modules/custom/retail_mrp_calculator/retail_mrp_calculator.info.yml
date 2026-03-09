@@ -1,0 +1,5 @@
+name: 'Retail MRP & Profit Margin Calculator'
+type: module
+core_version_requirement: ^10
+description: 'Calculate retail MRP, profit, and margin.'
+package: Custom

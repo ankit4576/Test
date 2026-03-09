@@ -1,0 +1,135 @@
+.retail-calclulator-form {
+    width: 500px;
+    margin: auto;
+}
+
+form.retail-mrp-calculator-form .js-form-item label,
+.include-gst legend {
+    font-size: 16px;
+    min-width: 175px;
+}
+form.retail-lead-popup-form .js-form-item label {
+    font-size: 16px;
+    min-width: 125px;
+}
+form.retail-mrp-calculator-form .js-form-item input,
+form.retail-mrp-calculator-form .js-form-item select,
+form.retail-lead-popup-form .js-form-item input {
+    min-width: 250px;
+    max-width: 250px;
+    height: 34px;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #555;
+    background-color: #fff;
+    background-image: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+    -o-transition: border-color ease-in-out 0.15s,box-shadow ease-in-out 0.15s;
+    transition: border-color ease-in-out 0.15s,box-shadow ease-in-out 0.15s;
+}
+.include-gst legend {
+    line-height: 1.8;
+    color: #657184;
+    font-weight: bold;
+    width: auto;
+    min-width: 175px;
+    float: left;
+}
+.include-gst label::before {
+    left: 0px !important;
+    top: 2px !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+.include-gst label::after {
+    width: 12px !important;
+    height: 12px !important;
+    background: #15554F !important;
+    top: 6px !important;
+    left: 4px  !important;
+}
+.include-gst .fieldset-wrapper #edit-gst {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.include-gst .fieldset-wrapper #edit-gst label {
+    min-width: unset;
+}
+.retail-calclulator-form .description {
+        font-size: 14px;
+        padding-left: 180px;
+        margin-bottom: 20px;
+}
+.retail-calclulator-form-submit-btn input[type="submit"], 
+.retail-lead-popup-form input[type="submit"] {
+    background-color: #60b031 !important;
+    color: #fff !important;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: 2px solid #65cb00 !important;
+    border-radius: 50px;
+    margin: 20px auto;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.retail-calclulator-form-submit-btn input[type="submit"]:hover, 
+.retail-lead-popup-form input[type="submit"]:hover {
+    background-color: #fff !important;
+    color: #65cb00 !important;
+    border: 2px solid #65cb00 !important;
+    border-radius: 50px;
+}
+.retail-calclulator-form-submit-btn {
+        text-align: center;
+}
+.retail-lead-popup-form .js-form-item {
+    margin-bottom: 20px;
+}
+.retail-lead-popup-form input[type="checkbox"] {
+    min-width: unset !important;
+    margin: 0px 0 0;
+    line-height: normal;
+    box-shadow: none !important;
+    height: unset !important;
+}
+.retail-lead-popup-form .description {
+  font-size: 12px;
+  line-height: 14px;
+}
+.retail-lead-popup-form #edit-cancel.form-submit {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 30px;
+    height: 30px;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    padding: 2px 2px;
+    border-color: #ccc;
+}
+.retail-lead-popup-form {
+    position: relative;
+    padding: 10px;
+}
+.path-retail-mrp .modal-content {
+   max-width: 455px;
+    padding: 25px;
+}
+.retail-lead-popup-form #edit-submit.form-submit {
+        margin: 0;
+    margin-left: 120px !important;
+}
+.retail-mrp-footer-note {
+        background-color: #EAF6EB;
+        padding: 15px;
+}
+.gst-rates {
+    margin-bottom: 20px;
+}

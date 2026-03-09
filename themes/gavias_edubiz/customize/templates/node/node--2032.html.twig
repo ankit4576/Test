@@ -1,0 +1,52 @@
+{%
+  set classes = [
+    'node',
+    'node-detail',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+  ]
+%}
+
+
+{{ content }}
+
+
+{% if retail_mrp_calculator_form %}
+    <div class="container">
+        <div class="custom-container">
+          {{ retail_mrp_calculator_form }}
+        </div>
+    </div>
+
+  <div class="retail-mrp-footer-note">
+      <div class="container">
+          {# <div class="custom-container"> #}
+              <p ><strong>Disclaimer:</strong></p>
+              {# <p class="custom-note">&#x2022; </p> #}
+              <ul style="list-style: none;">
+                  <li >This calculator is provided for informational purposes only. Actual margins may vary based on business-specific factors such as additional costs, regional taxes, or operational expenses. For precise financial planning, consult your finance or tax professional.</li>
+              </ul>
+          {# </div> #}
+      </div>
+  </div>
+
+  <div class="container footer-retail-mrp">
+        {# <div class="custom-container"> #}
+            <h2>Why Retail MRP & Margin Calculation Matters</h2>
+            <p>Retail businesses operate on thin margins and high volumes. Incorrect MRP or margin calculations can lead to reduced profitability, compliance risks, or lost competitiveness.</p>
+            <p>With the Ginesys Retail MRP & Profit Margin Calculator, retailers can:</p>
+            <ul>
+                <li>Ensure accurate MRP calculations across products</li>
+                <li>Understand real profitability after GST and discounts</li>
+                <li>Maintain consistent pricing across stores and systems</li>
+                <li>Make confident pricing decisions faster</li>
+            </ul>
+            <p>This tool is especially valuable for <strong>apparel</strong>, <strong>lifestyle</strong>, <strong>footwear</strong>, and <strong>specialty</strong> retailers managing frequent price updates and seasonal discounts.</p>
+        {# </div> #}
+  </div>
+
+{% endif %}

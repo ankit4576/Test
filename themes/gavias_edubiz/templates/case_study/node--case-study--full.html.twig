@@ -1,0 +1,424 @@
+<div class="cs_head">
+  <div class="gbb-row-wrapper">
+    <div class="gbb-row bg-size-cover" id="filter_module">
+      <div class="bb-inner default" style="padding-top: 25px; padding-bottom: 10px;">
+        <div class="bb-container ">
+          <div class="row">
+            <div class="row-wrapper clearfix">
+              <div class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="column-inner  bg-size-cover ">
+                  <div class="column-content-inner">
+                    <div>
+                      <div
+                        class="widget block gsc-block-view  gsc-block-drupal block-view title-align-left hide_title text-dark remove-margin-off">
+{# First Section start #}
+                        <div class="parent-container">
+                        <div class="container">
+                        <div class="row">
+                          <div class="cs_head_section col-sm-7">
+                            <div class="cs_head_css_text">Client Case Study</div>
+                            <h1 class="cs_head_title_text">{{ node.label }}</h1>
+                            {% if node.field_customer.entity.field_use_cases.value %}
+                              <div class="cs_head_med cs_head_usecase">
+                                {% set useCase = [] %}
+                                {% set useCaseTerms = [] %}
+                                {% for i,v in node.field_customer.entity.field_use_cases.value %}
+                                  {% set useCaseTerms = useCaseTerms|merge(
+                                    [
+                                      drupal_field('name', 'taxonomy_term', v['target_id']|number_format)
+                                      ['#items'].0.value
+                                    ]
+                                  ) %}
+                                  {% set useCase = useCase|merge([v['target_id']|number_format]) %}
+                                {% endfor %}
+                                {{ useCaseTerms|join(', ') }}
+                              </div>
+                            {% endif %}
+                            {% if node.field_customer.entity.field_customers_location.value %}
+                              <div class="cs_head_med cs_head_location">
+                                {% set listLoc = [] %}
+                                {% for i,v in node.field_customer.entity.field_customers_location.value %}
+                                  {% set field = drupal_field('name', 'taxonomy_term', v['target_id']|number_format) %}
+                                  {% set listLoc = listLoc|merge([field['#items'].0.value]) %}
+                                {% endfor %}
+                                {% if listLoc|length > 1 %}
+                                  Multiple Locations, India
+                                {% else %}
+                                  {{ listLoc|join('') }}
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          </div>
+                          <div class="cs_head_section text-align-center col-sm-5">
+                            <img class="cs_head_image" src="{{ file_url(node.field_cs_image.entity.field_media_image.entity.fileuri) }}">
+                          </div>
+                        </div>
+                        </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cs_body">
+  <div class="gbb-row-wrapper">
+    <div class="inner_row_padding gbb-row bg-size-cover" id="filter_module">
+      <div class="default">
+        <div class="bb-container ">
+          <div class="row">
+            <div class="row-wrapper clearfix">
+              <div class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="column-inner  bg-size-cover ">
+                  <div class="column-content-inner">
+                    <div>
+                      <div
+                        class="widget block gsc-block-view  gsc-block-drupal block-view title-align-left hide_title text-dark remove-margin-off">
+                        
+                        <div class="parent-about-customer" style="background: #f7f7f7; padding: 20px 0;">
+                        <div class="container">
+                        <div class="row">
+                          <div class="col-sm-8 cs_head_section cs_customer">
+                            <h2>About {{ node.field_customer.entity.title.value }}</h2>
+                            <div>
+                              {{ node.field_customer.entity.field_customer_description|view }}
+                            </div>
+                          </div>
+                          <div class="col-sm-4 cs_head_section cs_head_section_main">
+                            <img class="cs_body_image" src="{{ file_url(node.field_customer.entity.field_client_image.entity.fileuri) }}">
+                            <a target="_blank" href="{{ node.field_customer_url.0.url }}">Visit {{ node.field_customer.entity.title.value }}</a>
+                          </div>
+                        </div>
+                        </div>
+                        </div>
+                        <div class="parent"> 
+                        <div class="container"> 
+                        <div class="cs_ch_so_sec">
+                          <h2 class="text-align-center padding-bottom-10">The Challenge</h2>
+                          <div class="challanges-body" style"margin-top: 20px;">
+                            <div class="cs_head_section">
+                              <h3> {{ node.field_challenge_heading.value }} </h3>
+                              {{ node.field_challenge_summary|view }}
+                            </div>
+                            <div class="cs_head_section cs_ch_so">
+                                <h3 class="margin-top-30">Challenges</h3>
+
+                              <ul class="cs_ch_so_ul grid-section margin-top-10">
+                                {% for i in node.field_challenges_list %}
+                                  <li>{{ i.value }}</li>
+                                {% endfor %}
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        </div>
+                        </div>
+
+                        <div class="cs_ch_so_sec">
+                            {# <div style="text-align: center; font-size: 30px;">
+                                <h2>Our Solution</h2>
+                             </div> #}
+
+                          
+                          <div class="solution-body" style="background:#EEF6E7; padding: 15px 0;">
+                          <div class="container">
+                            <h2 class="text-align-center padding-bottom-10">Our Solution</h2>
+                            <div class="cs_head_section">
+                              <h3> {{ node.field_solution_heading.value }} </h3>
+                              {{ node.field_solution_summary|view }}
+                            </div>
+                            <div class="cs_head_section cs_ch_so">
+                              <h3 class="margin-top-30" >Solutions</h3>
+                              <ul class="cs_ch_so_ul grid-section margin-top-10 margin-bottom-10">
+                                {% for i in node.field_solutions_list %}
+                                  <li>{{ i.value }}</li>
+                                {% endfor %}
+                              </ul>
+                            </div>
+                          </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cs_testimonial" style="box-shadow: unset;">
+  <div class="gbb-row-wrapper">
+    <div class="inner_row_padding gbb-row bg-size-cover" id="filter_module">
+      <div class=" default" style="padding: 40px 0;">
+        <div class="bb-container container">
+          <div class="row">
+            <div class="row-wrapper clearfix">
+              <div class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="column-inner  bg-size-cover ">
+                  <div class="column-content-inner">
+                    <div>
+                      <div
+                        class="widget block gsc-block-view  gsc-block-drupal block-view title-align-left hide_title text-dark remove-margin-off">
+                        <div class="row testimonial-flex">
+                          <div class="cs_head_section col-sm-8">
+                            <p class="cs_testimonial_text" style="font-size: 24px; line-height: 36px; padding-bottom: 10px;">{{ node.field_testimonial_text.0.value }}</p>
+                            {# <p class="cs_testimonial_name">{{ node.field_testimonial_name.0.value }}</p>
+                            <p class="cs_testimonial_job">{{ node.field_testimonial_job.0.value }}</p> #}
+                            {# <div class="cs_testimonial_loc"> #}
+                              <p><span style="color: #65cb00;"><b>{{ node.field_testimonial_name.0.value }}</b></span>,&nbsp;<span>{{ node.field_testimonial_job.0.value }}</span></p>
+                              <p class"customer-testimonial">{{ node.field_testimonial_location.0.value }}</p>
+                            {# </div> #}
+                          </div>
+                          <div class="cs_head_section col-sm-4">
+                            <div class="cs_testimonial_img">
+                              <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+                              <div class="cs_testimonial_container">
+                                <img class="cs_testimonial_container_image" src="{{ file_url(node.field_testimonial_image.entity.field_media_image.entity.fileuri) }}">
+                                <div class="cs_testimonial_container_overlay">
+                                  <a href="{{ node.field_customer.entity.field_video.0.url }}" target="_blank" class="cs_testimonial_container_icon" title="User Profile">
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                            {# <div class="cs_testimonial_loc">
+                              <p>{{ node.field_testimonial_location.0.value }}</p>
+                            </div> #}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% if node.field_customer.entity.field_case_studypdf.value %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.0/FileSaver.min.js" integrity="sha512-csNcFYJniKjJxRWRV1R7fvnXrycHP6qDR21mgz1ZP55xY5d+aHLfo9/FcGDQLfn2IfngbAHd8LdfsagcCqgTcQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <div class="cs_case_study_download_button_parent" style="margin-top: 0px !important;">
+    <div class="btn cs_case_study_download_button">
+        <i class="fas fa-download"></i>
+        <span>Download Case Study</span>
+    </div>
+    <div class="cs_case_study_download_form">
+      <div>
+        <span class="cs_close"></span>
+        <div class="cs_case_study_download_form_sec">
+          <div class="cs_case_study_download_form_sec_1">
+            <p class="cs_case_study_download_form_sec_1_1">Please Share Your Details to Download the Case Study</p>
+          </div>
+
+
+          <div class="cs_case_study_download_form_sec_2">
+
+            {# {{ drupal_entity_form('contact_message', values={contact_form: 'popup_form',field_download_file_url: file_url(node.field_customer.entity.field_case_studypdf.entity.uri.0.value)}) }} #}
+            
+            {% set pdf_url = file_url(node.field_customer.entity.field_case_studypdf.entity.uri.0.value) %}
+            
+            <script>
+              window.drupalSettings = window.drupalSettings || {};
+              window.drupalSettings.ginesys_custom = {
+                  case_study_file_download_uri: "{{ pdf_url }}"
+              };
+            </script>
+
+            {{ drupal_entity_form('contact_message', values={ contact_form: 'popup_form', custom_redirect_url: pdf_url }) }}
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+<div class="cs_ex_views">
+  <div class="gbb-row-wrapper">
+    <div class="inner_row_padding gbb-row bg-size-cover" id="filter_module">
+      <div class="bb-inner default">
+        <div class="bb-container container">
+          <div class="row">
+            <div class="row-wrapper clearfix">
+              <div class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="column-inner  bg-size-cover ">
+                  <div class="column-content-inner">
+                    <div>
+                      <div
+                        class="widget block gsc-block-view  gsc-block-drupal block-view title-align-left hide_title text-dark remove-margin-off">
+                        <div class="cs_ex_views_title">You may also like</div>
+                        <div>
+                          {{ customers_view }}
+                        </div>
+                        <div class="cs_case_study_view_more_button_parent" style="margin-top: 0px !important;">
+                          <a class="btn cs_case_study_vire_more_button" href="/customers">
+                            View all Clients
+                          </a>
+                          <br>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- {# BAD CODE BELOW - stay in touch block #}
+  <div class="gbb-row-wrapper">
+    <div class="inner_row_padding space_remover gbb-row bg-size-cover" style="padding-top:50px; padding-bottom:50px">
+      <div class="bb-inner default">
+        <div class="bb-container container">
+          <div class="row">
+            <div class="row-wrapper clearfix">
+              <div class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="column-inner  bg-size-cover ">
+                  <div class="column-content-inner">
+                    <div class="widget gsc-heading title_big_40 CooperBT  align-center style-default text-dark ">
+                      <h2 class="title"><span>Stay in touch</span></h2>
+                      <div class="heading-line"><span class="one"></span><span class="second"></span><span
+                          class="three"></span></div>
+                      <div class="title-desc"><p>Stay in touch with us by subscribing to our mailing list!</p></div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div
+                      class="widget gsc-block-drupal title-align-left hide_title request_a_demo hidden-title-on remove-margin-on text-dark">
+                      <div
+                        class="contact-message-newsletter-form-form contact-message-form contact-form block block-contact-block"
+                        data-user-info-from-browser="" data-drupal-selector="contact-message-newsletter-form-form"
+                        id="block-contactblock-2">
+                        <h2 class="block-title"><span>Contact block</span></h2>
+                        <div class="content block-content">
+                          <form action="/customers" method="post" id="contact-message-newsletter-form-form"
+                                accept-charset="UTF-8"
+                                data-drupal-form-fields="edit-field-e-mail-0-value,edit-submit,edit-preview">
+                            <input autocomplete="off"
+                                   data-drupal-selector="form-3vykc1chj8qiljg0svuvo1zfunfif1est37dyrxjzao" type="hidden"
+                                   name="form_build_id" value="form-3vYkc1Chj8QILJg0sVUVo1zfUnFIf1eST37Dyrxjzao">
+                            <input data-drupal-selector="edit-contact-message-newsletter-form-form" type="hidden"
+                                   name="form_id" value="contact_message_newsletter_form_form">
+                            <div data-drupal-selector="edit-field-layout" class="layout layout--onecol">
+                              <div data-drupal-selector="edit-content" class="layout__region layout__region--content">
+                                <div
+                                  class="field--type-email field--name-field-e-mail field--widget-email-default js-form-wrapper form-wrapper"
+                                  data-drupal-selector="edit-field-e-mail-wrapper" id="edit-field-e-mail-wrapper">
+                                  <div
+                                    class="js-form-item form-item js-form-type-email form-item-field-e-mail-0-value js-form-item-field-e-mail-0-value">
+                                    <label for="edit-field-e-mail-0-value"
+                                           class="js-form-required form-required">E-mail</label>
+                                    <input data-drupal-selector="edit-field-e-mail-0-value" type="email"
+                                           id="edit-field-e-mail-0-value" name="field_e_mail[0][value]" value=""
+                                           size="60" maxlength="254" placeholder="Your E-mail Address"
+                                           class="form-email required" required="required" aria-required="true">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              class="field--type-language field--name-langcode field--widget-language-select js-form-wrapper form-wrapper"
+                              data-drupal-selector="edit-langcode-wrapper" id="edit-langcode-wrapper">
+                            </div>
+                            <div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper"
+                                 id="edit-actions--2">
+                              <input data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op"
+                                     value="Subscribe" class="button button--primary js-form-submit form-submit">
+                              <input data-drupal-selector="edit-preview" type="submit" id="edit-preview" name="op"
+                                     value="Preview" class="button js-form-submit form-submit">
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+{# BAD CODE BELOW - counter module block #}
+  <div class="gbb-row-wrapper">
+    <div class="inner_row_padding gbb-row bg-size-cover" style="background-color:#f0fff6">
+      <div class="bb-inner default">
+        <div class="bb-container container">
+          <div class="row">
+            <div class="row-wrapper clearfix">
+              <div class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="column-inner  bg-size-cover ">
+                  <div class="column-content-inner">
+                    <div
+                      class="widget gsc-block-drupal title-align-left hide_title hidden-title-on remove-margin-on text-dark">
+                      <div id="block-countermodule"
+                           class="block block-block-content block-block-content8cde8137-b259-4d76-8c7e-d221670176f7">
+                        <h2 class="block-title"><span>Counter Module</span></h2>
+                        <div class="content block-content">
+                          <div class="layout layout--onecol">
+                            <div class="layout__region layout__region--content">
+                              <div class="block block-layout-builder block-field-blockblock-contentbasicbody no-title">
+                                <div class="content block-content">
+                                  <div
+                                    class="field field--name-body field--type-text-with-summary field--label-hidden field__item">
+                                    <div class="title_for_counter">
+                                      <div class="col-lg-4 text-align-center">
+                                        <h2 class="title"><span>1200+</span></h2>
+                                        <div class="title-desc"><p>Happy Customers</p></div>
+                                      </div>
+                                      <div class="col-lg-4 text-align-center">
+                                        <h2 class="title"><span>One</span></h2>
+                                        <div class="title-desc"><p>Support Team</p></div>
+                                      </div>
+                                      <div class="col-lg-4 text-align-center">
+                                        <h2 class="title"><span>&lt;1%</span></h2>
+                                        <div class="title-desc"><p>Client Attrition</p></div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div
+                                class="block block-layout-builder block-extra-field-blockblock-contentbasiccontent-moderation-control no-title">
+                                <div class="content block-content">
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  jQuery(document).ready(function ($) {
+    $('ul.cs_ch_so_ul.grid-section').each(function () {
+      if ($(this).find('li').length === 1) {
+        $(this).addClass('single-item-visible');
+      }
+    });
+  });
+</script>

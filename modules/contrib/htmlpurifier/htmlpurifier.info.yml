@@ -1,0 +1,12 @@
+name: 'HTML Purifier'
+type: module
+description: 'Filter that removes malicious HTML and ensures standards compliant output.'
+package: Filter
+core_version_requirement: ^10.2 || ^11
+dependencies:
+  drupal:filter
+
+# Information added by Drupal.org packaging script on 2024-12-12
+version: '8.x-1.2'
+project: 'htmlpurifier'
+datestamp: 1734023270

@@ -1,0 +1,49 @@
+
+
+seller_calculation.first_form:
+  path: '/seller-fee-calculation-form'
+  defaults:
+    _form: '\Drupal\seller_calculation\Form\FirstForm'
+    _title: 'First Form'
+  requirements:
+    _permission: 'access content'
+  options:
+    _ajax: TRUE
+
+seller_calculation.second_form:
+  path: '/seller-fee-calculation-pop-up'
+  defaults:
+    _form: '\Drupal\seller_calculation\Form\SecondForm'
+    _title: 'Second Form'
+  requirements:
+    _permission: 'access content'
+
+seller_calculation.thank_you:
+  path: '/seller-fee-calculation-thankyou'
+  defaults:
+    _controller: '\Drupal\seller_calculation\Controller\ThankYouController::thankYou'
+    _title: 'Thank You'
+  requirements:
+    _permission: 'access content'
+
+# seller_calculation.routing.yml
+
+seller_calculation.form_two_list:
+  path: '/seller-fee-calculation/submissions'
+  defaults:
+    _controller: '\Drupal\seller_calculation\Controller\SellerCalculationController::displayTable'
+    _title: 'Pop up Submission List'
+  requirements:
+    _permission: 'administer site configuration'
+
+# seller_calculation.routing.yml
+
+seller_calculation.download_csv:
+  path: '/seller-calculation/download-csv'
+  defaults:
+    _controller: '\Drupal\seller_calculation\Controller\SellerCalculationController::downloadCsv'
+    _title: 'Download CSV'
+  requirements:
+    _permission: 'access content'
+
+

@@ -1,0 +1,23 @@
+retail_mrp_calculator.form:
+  path: '/retail-mrp-profit-margin-calculator'
+  defaults:
+    _form: '\Drupal\retail_mrp_calculator\Form\RetailMrpCalculatorForm'
+    _title: 'Retail MRP & Profit Margin Calculator'
+  requirements:
+    _permission: 'access content'
+
+retail_mrp_calculator.lead_popup:
+  path: '/retail-mrp-calculator/user-details'
+  defaults:
+    _form: '\Drupal\retail_mrp_calculator\Form\RetailLeadPopupForm'
+    _title: 'Get Calculation Details'
+  requirements:
+    _permission: 'access content'
+
+retail_mrp_calculator.thankyou:
+  path: '/retail-mrp-profit-margin-calculator/thankyou'
+  defaults:
+    _controller: '\Drupal\retail_mrp_calculator\Controller\RetailMrpThankYouController::content'
+    _title: 'Thank You'
+  requirements:
+    _permission: 'access content'

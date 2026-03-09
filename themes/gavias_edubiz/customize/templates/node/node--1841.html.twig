@@ -1,0 +1,36 @@
+{%
+  set classes = [
+    'node',
+    'node-detail',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+  ]
+%}
+
+{{ content }}
+
+{# {% if seller_calculation_form %} #}
+    <div class="container">
+        <div class="custom-container">
+          {# {{ seller_calculation_form }} #}
+        </div>
+    </div>
+
+  <div class="seller-fee-footer-note">
+      <div class="container">
+          <div class="custom-container">
+              <p ><strong>Note:</strong></p>
+              {# <p class="custom-note">&#x2022; </p> #}
+              <ul>
+                  <li >Meesho charges 0% Commission rate across all categories making it the most profitable platform for you to sell online.</li>
+                  <li >Specific commercial terms for platforms such as Myntra, Ajio, and TataCliq cannot be provided upfront. These terms are influenced by factors like the brand and category and are finalized during discussions with the marketplace's point of contact at the time of onboarding.</li>
+              </ul>
+          </div>
+      </div>
+  </div>
+
+{# {% endif %} #}

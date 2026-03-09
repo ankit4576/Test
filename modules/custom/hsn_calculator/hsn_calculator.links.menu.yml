@@ -1,0 +1,6 @@
+hsn_calculator.form_two_menu:
+  title: 'HSN GST submission'
+  description: 'View the list of HSN submissions'
+  route_name: hsn_calculator.leads
+  parent: system.admin_config
+  weight: 11

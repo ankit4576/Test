@@ -1,0 +1,11 @@
+name: Taxonomy Replace
+type: module
+description: Allows replace node terms to defined when Drupal attach them to node.
+dependencies:
+  - drupal:taxonomy
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+
+# Information added by Drupal.org packaging script on 2025-05-08
+version: '2.0.0-alpha3'
+project: 'taxonomy_replace'
+datestamp: 1746717733

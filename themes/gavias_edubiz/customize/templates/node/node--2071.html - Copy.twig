@@ -1,0 +1,44 @@
+{%
+  set classes = [
+    'node',
+    'node-detail',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+  ]
+%}
+
+
+{{ content }}
+
+
+{% if retail_mrp_calculator_thankyou %}
+
+    <div class="container">
+      <div class="custom-container">
+        <div class="retail-thankyou-template">
+            {{ retail_mrp_calculator_thankyou }}
+        </div>
+      </div>
+      
+    </div>
+    <div class="container">
+      <p class="retail-calculator-url"><a href="/retail-mrp-calculator">Try Another Calculation </a></p>
+    </div>
+
+  <div class="retail-mrp-footer-note">
+      <div class="container">
+          <div class="custom-container">
+              <p ><strong>Disclaimer:</strong></p>
+              {# <p class="custom-note">&#x2022; </p> #}
+              <ul style="list-style: none;">
+                  <li >This calculator is provided for informational purposes only. Actual margins may vary based on business-specific factors such as additional costs, regional taxes, or operational expenses. For precise financial planning, consult your finance or tax professional.</li>
+              </ul>
+          </div>
+      </div>
+  </div>
+
+{% endif %}

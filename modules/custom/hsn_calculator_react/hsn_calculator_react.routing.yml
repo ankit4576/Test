@@ -1,0 +1,23 @@
+hsn_calculator_react.page:
+  path: '/hsn-calculator-react'
+  defaults:
+    _controller: 'Drupal\hsn_calculator_react\Controller\ReactCalculatorController::page'
+    _title: 'GST Calculator (React)'
+  requirements:
+    _permission: 'access content'
+
+hsn_calculator_react.api.search:
+  path: '/hsn-calculator-react/api/search/{q}'
+  defaults:
+    _controller: 'Drupal\hsn_calculator_react\Controller\HsnApiController::search'
+  requirements:
+    _permission: 'access content'
+    q: '.+'
+
+hsn_calculator_react.api.lead:
+  path: '/hsn-calculator-react/api/lead'
+  defaults:
+    _controller: 'Drupal\hsn_calculator_react\Controller\HsnApiController::submitLead'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'

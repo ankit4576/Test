@@ -1,0 +1,6 @@
+seller_calculation.form_two_menu:
+  title: 'Seller fee submission'
+  description: 'View the list of pop-up submissions'
+  route_name: seller_calculation.form_two_list
+  parent: system.admin_config
+  weight: 10

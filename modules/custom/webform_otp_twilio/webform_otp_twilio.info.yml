@@ -1,0 +1,7 @@
+name: 'Webform OTP Twilio'
+type: module
+description: 'Adds OTP verification to a Webform using Twilio SMS.'
+core_version_requirement: ^10 || ^11
+package: 'Custom'
+dependencies:
+  - webform:webform

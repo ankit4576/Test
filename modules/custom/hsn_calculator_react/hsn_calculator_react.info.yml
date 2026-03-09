@@ -1,0 +1,7 @@
+name: hsn_calculator_react
+type: module
+description: 'GST Calculator with a modern React front‑end.'
+core_version_requirement: ^9 || ^10
+package: Custom
+dependencies:
+  - drupal:hsn_calculator

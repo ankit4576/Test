@@ -1,0 +1,145 @@
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+function retail_mrp_calculator_schema() {
+  $schema['retail_mrp_leads'] = [
+    'description' => 'Stores lead data from Retail MRP Calculator popup form.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary Key: Lead ID.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'name' => [
+        'description' => 'User name.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'email' => [
+        'description' => 'User email.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'mobile' => [
+        'description' => 'User mobile number.',
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+      ],
+      'company' => [
+        'description' => 'Company name.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'privacy_consent' => [
+        'description' => 'User accepted privacy policy (1 = yes).',
+        'type' => 'int',
+        'size' => 'tiny',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'created' => [
+        'description' => 'Submission timestamp.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'email' => ['email'],
+      'mobile' => ['mobile'],
+    ],
+  ];
+
+  $schema['retail_mrp_utm_tracker'] = [
+    'description' => 'Stores UTM data for Retail MRP Calculator leads.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'uid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'lead_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+      ],
+      'utm_source' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_medium' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_campaign' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_term' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_content' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'created' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'lead_id' => ['lead_id'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Create the retail_mrp_leads table if it doesn't exist.
+ */
+function retail_mrp_calculator_update_8001() {
+  $schema = retail_mrp_calculator_schema();
+  $database = \Drupal::database();
+  $schema_manager = $database->schema();
+
+  if (!$schema_manager->tableExists('retail_mrp_leads')) {
+    $schema_manager->createTable('retail_mrp_leads', $schema['retail_mrp_leads']);
+  }
+}
+
+/**
+ * Create the retail_mrp_utm_tracker table if it doesn't exist.
+ */
+function retail_mrp_calculator_update_8002() {
+  $schema = retail_mrp_calculator_schema();
+  $database = \Drupal::database();
+  $schema_manager = $database->schema();
+
+  if (!$schema_manager->tableExists('retail_mrp_utm_tracker')) {
+    $schema_manager->createTable('retail_mrp_utm_tracker', $schema['retail_mrp_utm_tracker']);
+  }
+}

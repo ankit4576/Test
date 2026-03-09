@@ -1,0 +1,7 @@
+block.settings.contact_block:
+  type: block_settings
+  label: 'Ask Demo Block'
+  mapping:
+    contact_form:
+      type: string
+      label: 'Ask Demo form'

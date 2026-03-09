@@ -1,0 +1,14 @@
+{
+    "name": "drupal/webform_validation",
+    "description": "Webform Validation",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://drupal.org/project/webform_validation",
+    "support": {
+        "issues": "https://drupal.org/project/issues/webform_validation",
+        "source": "https://git.drupalcode.org/project/webform_validation"
+    },
+    "require": {
+        "drupal/webform": "^6.2"
+    }
+}

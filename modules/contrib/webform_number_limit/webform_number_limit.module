@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * @file
+ * The webform_number_limit module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function webform_number_limit_theme(): array {
+  return [
+    'webform_handler_number_limit_summary' => [
+      'variables' => ['settings' => NULL, 'handler' => []],
+    ],
+    'webform_handler_options_number_limit_summary' => [
+      'variables' => ['settings' => NULL, 'handler' => []],
+    ],
+  ];
+}

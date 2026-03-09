@@ -1,0 +1,667 @@
+{%
+  set classes = [
+    'node',
+    'node-detail',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+  ]
+%}
+
+{{ content }}
+
+{% if retail_mrp_calculator_thankyou %}
+
+  {# ══ HERO BANNER ══ #}
+  <div class="mrp-result-hero">
+  <div class="container">
+    <div class="mrp-result-hero__inner">
+
+      {# Left: text #}
+      <div class="mrp-result-hero__text">
+        <div class="mrp-result-hero__badge">
+          <span class="mrp-result-hero__dot"></span>
+          Retail MRP Calculator
+        </div>
+        <h1 class="mrp-result-hero__title">
+          Simplify Retail Pricing with <em>Ginesys</em>
+        </h1>
+        <p class="mrp-result-hero__desc">
+          The Retail MRP &amp; Profit Margin Calculator complements the Ginesys Retail ERP ecosystem,
+          helping retailers align pricing strategy with operational efficiency.
+        </p>
+      </div>
+
+      {# Right: SVG illustration — pricing dashboard visual #}
+      <div class="mrp-result-hero__visual">
+        <svg viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+          <!-- ── LARGE PRICE TAG (center-left) ── -->
+          <!-- Shadow -->
+          <path d="M108 258 L108 108 L172 44 L252 44 L252 258 Z" fill="rgba(0,0,0,0.15)" transform="translate(6,6)"/>
+          <!-- Tag body -->
+          <path d="M108 258 L108 108 L172 44 L252 44 L252 258 Z" fill="#ffffff" rx="8"/>
+          <!-- Tag top triangle cutout feel — angled top -->
+          <path d="M108 108 L172 44 L252 44 L252 108 Z" fill="#e8f5ee"/>
+          <!-- Hole -->
+          <circle cx="215" cy="72" r="10" fill="#1a6b3c"/>
+          <circle cx="215" cy="72" r="6" fill="#0d3d22"/>
+          <!-- String -->
+          <path d="M215 62 Q200 48 185 40" stroke="#1a6b3c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Divider line -->
+          <line x1="120" y1="120" x2="240" y2="120" stroke="#d4e8da" stroke-width="1.5"/>
+          <!-- Barcode lines -->
+          <rect x="130" y="130" width="3" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="136" y="130" width="5" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="144" y="130" width="2" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="149" y="130" width="6" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="158" y="130" width="3" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="164" y="130" width="4" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="171" y="130" width="2" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="176" y="130" width="5" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="184" y="130" width="3" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="190" y="130" width="6" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="199" y="130" width="2" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="204" y="130" width="4" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="211" y="130" width="3" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="217" y="130" width="5" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <rect x="225" y="130" width="2" height="28" rx="1" fill="#1a6b3c" opacity="0.7"/>
+          <!-- Price area -->
+          <rect x="118" y="174" width="124" height="48" rx="8" fill="#1a6b3c"/>
+          <text x="180" y="190" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="2">MRP</text>
+          <text x="180" y="212" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#65cb00" text-anchor="middle">&#8377; PRICE</text>
+          <!-- Bottom label rows -->
+          <rect x="128" y="232" width="50" height="8" rx="4" fill="#e8f5ee"/>
+          <rect x="182" y="232" width="30" height="8" rx="4" fill="#d4e8da"/>
+
+          <!-- ── GREEN DISCOUNT CIRCLE (top right of tag) ── -->
+          <circle cx="320" cy="80" r="58" fill="#65cb00"/>
+          <circle cx="320" cy="80" r="50" fill="#4caf50"/>
+          <!-- % symbol large -->
+          <text x="320" y="72" font-family="system-ui,sans-serif" font-size="42" font-weight="900" fill="#0d3d22" text-anchor="middle">%</text>
+          <text x="320" y="100" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0d3d22" text-anchor="middle">DISCOUNT</text>
+          <!-- Orbit ring -->
+          <circle cx="320" cy="80" r="64" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+
+          <!-- ── RECEIPT CARD (bottom right) ── -->
+          <rect x="268" y="148" width="148" height="138" rx="12" fill="white"/>
+          <rect x="268" y="148" width="148" height="36" rx="12" fill="#1a6b3c"/>
+          <rect x="268" y="168" width="148" height="16" rx="0" fill="#1a6b3c"/>
+          <text x="342" y="172" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="white" text-anchor="middle" letter-spacing="1">RECEIPT</text>
+          <!-- Row 1 -->
+          <rect x="282" y="196" width="60" height="7" rx="3" fill="#d4e8da"/>
+          <rect x="354" y="196" width="48" height="7" rx="3" fill="#1a6b3c" opacity="0.5"/>
+          <!-- Row 2 -->
+          <rect x="282" y="212" width="48" height="7" rx="3" fill="#d4e8da"/>
+          <rect x="354" y="212" width="48" height="7" rx="3" fill="#1a6b3c" opacity="0.5"/>
+          <!-- Row 3 -->
+          <rect x="282" y="228" width="54" height="7" rx="3" fill="#d4e8da"/>
+          <rect x="354" y="228" width="48" height="7" rx="3" fill="#1a6b3c" opacity="0.5"/>
+          <!-- Divider -->
+          <line x1="282" y1="248" x2="402" y2="248" stroke="#d4e8da" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Total row -->
+          <rect x="282" y="256" width="50" height="10" rx="4" fill="#e8f5ee"/>
+          <rect x="348" y="254" width="56" height="14" rx="5" fill="#65cb00"/>
+          <text x="376" y="265" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#0d3d22" text-anchor="middle">TOTAL</text>
+          <!-- Zigzag bottom -->
+          <path d="M268 286 L276 278 L284 286 L292 278 L300 286 L308 278 L316 286 L324 278 L332 286 L340 278 L348 286 L356 278 L364 286 L372 278 L380 286 L388 278 L396 286 L404 278 L412 286 L416 286" stroke="#d4e8da" stroke-width="2" fill="none"/>
+
+          <!-- ── FLOATING BADGE: SAVINGS ── -->
+          <rect x="30" y="36" width="72" height="32" rx="16" fill="#0d3d22"/>
+          <text x="66" y="48" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#65cb00" text-anchor="middle" letter-spacing="1">SAVE MORE</text>
+          <text x="66" y="62" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="white" text-anchor="middle">&#8377; &#8377; &#8377;</text>
+
+          <!-- ── COIN STACK (far left) ── -->
+          <!-- Stack of 4 coins -->
+          <ellipse cx="58" cy="236" rx="32" ry="9" fill="#65cb00"/>
+          <rect x="26" y="210" width="64" height="26" fill="#4caf50"/>
+          <ellipse cx="58" cy="210" rx="32" ry="9" fill="#65cb00"/>
+          <rect x="26" y="190" width="64" height="20" fill="#4caf50"/>
+          <ellipse cx="58" cy="190" rx="32" ry="9" fill="#7ed321"/>
+          <rect x="26" y="172" width="64" height="18" fill="#4caf50"/>
+          <ellipse cx="58" cy="172" rx="32" ry="9" fill="#65cb00"/>
+          <!-- Top coin face detail -->
+          <circle cx="58" cy="172" r="18" fill="#65cb00" stroke="#4caf50" stroke-width="2"/>
+          <text x="58" y="178" font-family="system-ui,sans-serif" font-size="16" font-weight="900" fill="#0d3d22" text-anchor="middle">&#8377;</text>
+
+          <!-- ── SMALL STAR / SPARKLES ── -->
+          <path d="M390 130 L393 140 L403 140 L395 146 L398 156 L390 150 L382 156 L385 146 L377 140 L387 140 Z" fill="#65cb00" opacity="0.8"/>
+          <path d="M44 128 L46 134 L52 134 L47 138 L49 144 L44 140 L39 144 L41 138 L36 134 L42 134 Z" fill="rgba(255,255,255,0.5)" opacity="0.7"/>
+
+          <!-- ── ARROW from tag to receipt ── -->
+          <path d="M254 200 Q258 200 262 200" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2"/>
+
+        </svg>
+      </div>
+
+    </div>
+  </div>    
+  </div>
+
+  {# ══ RESULT CARD ══ #}
+  <div class="mrp-result-wrap">
+
+    <div class="mrp-result-card">
+
+      {# Card header — fixed #}
+      <div class="mrp-result-card__header">
+        <div class="mrp-result-card__header-left">
+          <div class="mrp-result-card__icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 11h.01M12 11h.01M15 11h.01M4 19h16a2 2 0 002-2V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="mrp-result-card__title">Calculation Results</div>
+            <div class="mrp-result-card__subtitle">Based on your inputs below</div>
+          </div>
+        </div>
+        <div class="mrp-result-card__tag">Calculation Complete</div>
+      </div>
+
+      {# ══ DYNAMIC TABLE — untouched, Drupal renders this ══ #}
+      <div class="mrp-result-table-wrap retail-thankyou-template">
+        {{ retail_mrp_calculator_thankyou }}
+      </div>
+
+      {# ══ CTA SECTION — fixed #}
+      <div class="mrp-result-cta">
+
+        <div class="mrp-result-cta__primary">
+          <a href="/retail-mrp-profit-calculator" class="mrp-btn mrp-btn--primary">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="15" height="15">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Try Another Calculation
+          </a>
+        </div>
+
+        <div class="mrp-result-cta__label">Explore Other Calculators</div>
+        <div class="mrp-result-cta__row">
+
+          <a href="/seller-fee-calculation" class="mrp-btn mrp-btn--calc">
+            <span class="mrp-btn__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            Seller Fee Calculator
+          </a>
+
+          <a href="/hsn-gst-calculator" class="mrp-btn mrp-btn--calc">
+            <span class="mrp-btn__icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+              </svg>
+            </span>
+            HSN GST Calculator
+          </a>
+
+        </div>
+      </div>
+
+    </div>{# /mrp-result-card #}
+
+    {# ══ DISCLAIMER — fixed #}
+    <div class="mrp-result-disclaimer">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18" class="mrp-result-disclaimer__icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <div>
+        <p class="mrp-result-disclaimer__title">Disclaimer</p>
+        <p class="mrp-result-disclaimer__text">
+          This calculator is provided for informational purposes only. Actual margins may vary based on
+          business-specific factors such as additional costs, regional taxes, or operational expenses.
+          For precise financial planning, consult your finance or tax professional.
+        </p>
+      </div>
+    </div>
+
+  </div>{# /mrp-result-wrap #}
+
+  <style>
+/* ============================================================
+   GINESYS — Retail MRP Calculator Result Page
+   File: retail-mrp-result.css
+   Add to your theme's CSS or libraries.yml
+   ============================================================ */
+
+:root {
+  --mrp-green:        #1a6b3c;
+  --mrp-green-dark:   #0d3d22;
+  --mrp-green-mid:    #22883f;
+  --mrp-green-light:  #e8f5ee;
+  --mrp-green-bright: #4caf50;
+  --mrp-lime:         #65cb00;
+  --mrp-white:        #ffffff;
+  --mrp-off-white:    #f7faf8;
+  --mrp-text:         #1a2e1f;
+  --mrp-muted:        #5a7263;
+  --mrp-border:       #d4e8da;
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.mrp-result-hero {
+  background: linear-gradient(135deg, var(--mrp-green-dark) 0%, var(--mrp-green) 60%, #1e7a45 100%);
+  padding: 48px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mrp-result-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 80% 50%, rgba(101,203,0,.12) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.mrp-result-hero::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 320px; height: 320px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 2-col hero */
+.mrp-result-hero__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.mrp-result-hero__text { flex: 1; }
+
+.mrp-result-hero__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mrp-result-hero__visual svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 8px 32px rgba(0,0,0,0.25));
+}
+
+.mrp-result-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.9);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+}
+
+.mrp-result-hero__dot {
+  width: 6px; height: 6px;
+  background: var(--mrp-lime);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mrp-result-hero__title {
+  font-size: 40px;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.mrp-result-hero__title em {
+  color: var(--mrp-lime);
+  font-style: normal;
+}
+
+.mrp-result-hero__desc {
+  font-size: 15px;
+  color: rgba(255,255,255,.72);
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 0;
+}
+
+/* ══════════════════════════════
+   RESULT WRAP
+══════════════════════════════ */
+.mrp-result-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 10px;
+  transform: translateY(-40px);
+}
+
+/* ══════════════════════════════
+   RESULT CARD
+══════════════════════════════ */
+.mrp-result-card {
+  background: var(--mrp-white);
+  border-radius: 20px;
+  box-shadow: 0 4px 32px rgba(13,61,34,.10), 0 1px 4px rgba(13,61,34,.04);
+  overflow: hidden;
+  animation: mrpFadeUp .45s ease forwards;
+}
+
+@keyframes mrpFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card header */
+.mrp-result-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--mrp-border);
+  background: var(--mrp-green-light);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mrp-result-card__header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mrp-result-card__icon {
+  width: 40px; height: 40px;
+  background: var(--mrp-green);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.mrp-result-card__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mrp-green-dark);
+  margin: 0;
+}
+
+.mrp-result-card__subtitle {
+  font-size: 12px;
+  color: var(--mrp-muted);
+  margin: 2px 0 0;
+}
+
+.mrp-result-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(76,175,80,.12);
+  border: 1px solid rgba(76,175,80,.25);
+  color: var(--mrp-green-mid);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.mrp-result-card__tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--mrp-green-bright);
+  border-radius: 50%;
+}
+
+/* ══════════════════════════════
+   DRUPAL TABLE
+   Targets: .mrp-result-table-wrap table
+   (Drupal renders table, thead, tbody, tr, td automatically)
+══════════════════════════════ */
+.mrp-result-table-wrap {
+  padding: 24px 28px;
+}
+
+/* Hide Drupal's default thead (Details / Value) */
+.mrp-result-table-wrap table thead {
+  display: none;
+}
+
+.mrp-result-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+}
+
+.mrp-result-table-wrap table tbody tr {
+  border-bottom: 1px solid #f0f4f1;
+  transition: background .15s;
+}
+
+.mrp-result-table-wrap table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.mrp-result-table-wrap table tbody tr:hover {
+  background: var(--mrp-green-light);
+}
+
+.mrp-result-table-wrap table tbody td {
+  border: 0;
+  padding: 5px 10px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Label column */
+.mrp-result-table-wrap table tbody td:first-child {
+  color: var(--mrp-muted);
+  font-weight: 500;
+  width: 50%;
+}
+
+/* Value column */
+.mrp-result-table-wrap table tbody td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--mrp-text);
+}
+
+/* MRP row (5th) */
+.mrp-result-table-wrap table tbody tr:nth-child(5) td {
+  font-weight: 700;
+  color: var(--mrp-green-dark);
+}
+
+/* Final Price row (6th) */
+.mrp-result-table-wrap table tbody tr:nth-child(6) td {
+  font-weight: 700;
+  color: var(--mrp-green-dark);
+}
+
+/* Profit row (7th) */
+.mrp-result-table-wrap table tbody tr:nth-child(7) td:last-child {
+  color: var(--mrp-green-mid);
+}
+
+/* Profit Margin row (8th) */
+.mrp-result-table-wrap table tbody tr:nth-child(8) td:last-child {
+  color: var(--mrp-green-mid);
+}
+
+/* ══════════════════════════════
+   CTA SECTION
+══════════════════════════════ */
+.mrp-result-cta {
+  padding: 24px 28px;
+  border-top: 1px solid var(--mrp-border);
+}
+
+.mrp-result-cta__primary {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.mrp-result-cta__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--mrp-muted);
+  text-align: center;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mrp-result-cta__label::before,
+.mrp-result-cta__label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--mrp-border);
+}
+
+.mrp-result-cta__row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ══════════════════════════════
+   BUTTONS
+══════════════════════════════ */
+.mrp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, border-color .2s, background .2s;
+  border-radius: 100px;
+  font-family: inherit;
+}
+
+.mrp-btn--primary {
+  background: linear-gradient(135deg, var(--mrp-green), var(--mrp-green-mid));
+  color: #fff;
+  font-size: 15px;
+  padding: 13px 30px;
+  border: none;
+  box-shadow: 0 4px 16px rgba(26,107,60,.28);
+}
+
+.mrp-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26,107,60,.38);
+  color: #fff;
+}
+
+.mrp-btn--calc {
+  background: var(--mrp-white);
+  color: var(--mrp-green);
+  font-size: 14px;
+  padding: 10px 10px;
+  border: 1.5px solid var(--mrp-border);
+}
+
+.mrp-btn--calc:hover {
+  border-color: var(--mrp-green);
+  background: var(--mrp-green-light);
+  transform: translateY(-1px);
+  color: var(--mrp-green);
+}
+
+.mrp-btn__icon {
+  width: 28px; height: 28px;
+  background: var(--mrp-green-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--mrp-green);
+  transition: background .2s;
+}
+
+.mrp-btn--calc:hover .mrp-btn__icon {
+  background: rgba(26,107,60,.15);
+}
+
+/* ══════════════════════════════
+   DISCLAIMER
+══════════════════════════════ */
+.mrp-result-disclaimer {
+  margin-top: 16px;
+  background: var(--mrp-white);
+  border: 1px solid var(--mrp-border);
+  border-left: 3px solid var(--mrp-green);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  animation: mrpFadeUp .45s .15s ease both;
+}
+
+.mrp-result-disclaimer__icon {
+  color: var(--mrp-green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mrp-result-disclaimer__title {
+  font-weight: 700 !important;
+  color: var(--mrp-green-dark);
+  margin: 0 0 4px;
+}
+
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 768px) {
+  .mrp-result-hero__inner { grid-template-columns: 1fr; }
+  .mrp-result-hero__visual { display: none; }
+  .mrp-result-hero__title {font-size: 32px;}
+  .mrp-result-hero::after {display: none;}
+}
+
+@media (max-width: 640px) {
+  .mrp-result-hero { padding: 120px 15px 64px; }
+  .mrp-result-wrap { padding: 0 15px 0px; }
+  .mrp-result-card__header { padding: 16px 18px; }
+  .mrp-result-table-wrap { padding: 16px 16px; }
+  .mrp-result-cta { padding: 20px 16px; }
+  .mrp-result-cta__row { flex-direction: column; align-items: center; }
+  .mrp-result-table-wrap table tbody td { padding: 12px 10px; font-size: 13.5px; }
+}
+
+  </style>
+
+{% endif %}
+
+{# <div class="container">
+  {{ drupal_entity('block_content', '109') }}
+  {{ drupal_entity('block_content', '110') }}
+</div> #}

@@ -1,0 +1,14 @@
+seller_calculation_js:
+  version: 1.1
+  css:
+    theme:
+      css/seller_calculation.css: {}
+  js:
+    js/simple.js: {}
+    js/utm_capture.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupalSettings
+    - core/drupal
+    - core/once
+  

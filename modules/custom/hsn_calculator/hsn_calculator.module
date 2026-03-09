@@ -1,0 +1,91 @@
+<?php
+
+use Drupal\Core\Database\Database;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_mail().
+ */
+function hsn_calculator_mail($key, &$message, $params) {
+  if ($key === 'form_submission') {
+    $message['subject'] = $params['subject'];
+    $message['body'][] = $params['message'];
+  }
+}
+
+/**
+ * Get UTM parameters from cookies.
+ */
+function hsn_calculator_get_utm_data() {
+  $utm_keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  $utm_data = [];
+
+  foreach ($utm_keys as $key) {
+    if (!empty($_COOKIE[$key])) {
+      $utm_data[$key] = $_COOKIE[$key];
+    }
+  }
+
+  return $utm_data;
+}
+
+/**
+ * Store UTM data in database for a lead.
+ */
+function hsn_calculator_store_utm_data($lead_id = NULL) {
+  $utm_data = hsn_calculator_get_utm_data();
+  if (empty($utm_data)) {
+    return;
+  }
+
+  $database = \Drupal::database();
+  try {
+    // We skip the explicit schema check to avoid unbuffered query issues.
+    // The insert will fail gracefully if the table is missing.
+    $database->insert('hsn_utm_tracker')
+      ->fields([
+        'uid'         => \Drupal::currentUser()->id(),
+        'lead_id'     => $lead_id,
+        'utm_source'  => $utm_data['utm_source'] ?? NULL,
+        'utm_medium'  => $utm_data['utm_medium'] ?? NULL,
+        'utm_campaign'=> $utm_data['utm_campaign'] ?? NULL,
+        'utm_term'    => $utm_data['utm_term'] ?? NULL,
+        'utm_content' => $utm_data['utm_content'] ?? NULL,
+        'created'     => \Drupal::time()->getRequestTime(),
+      ])
+      ->execute();
+  }
+  catch (\Exception $e) {
+    // Table probably doesn't exist yet or other DB issue.
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ * Injects hidden UTM fields into the lead popup form.
+ */
+function hsn_calculator_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id !== 'hsn_lead_popup_form') {
+    return;
+  }
+
+  $utm_data = hsn_calculator_get_utm_data();
+  foreach ($utm_data as $key => $value) {
+    if (!isset($form[$key])) {
+      $form[$key] = [
+        '#type' => 'hidden',
+        '#default_value' => $value,
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ * Attaches form on calculator page and result on thank you page.
+ */
+function hsn_calculator_preprocess_node(array &$variables) {
+  // We handle the form and thank-you content via BLOCKS.
+  // Using the block system (Structure > Block Layout) prevents the "SQL 2014" 
+  // error by ensuring code runs only once per page request.
+}

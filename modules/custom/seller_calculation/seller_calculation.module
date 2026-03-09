@@ -1,0 +1,172 @@
+<?php
+use Drupal\Core\Database\Database;
+
+  /**
+   * Implements hook_page_attachments() to attach JS globally.
+   */
+  // function seller_calculation_page_attachments(array &$attachments) {
+  //     // Attach the custom JavaScript library
+  //     $attachments['#attached']['library'][] = 'seller_calculation/seller_calculation_js';
+  //   }
+  
+
+  function seller_calculation_preprocess_node(array &$variables) {
+    // Check if we are on the correct node
+    // Check if we are on the correct node
+    // if ($variables['node']->id() == 1841) {
+      // Attach the form to the template variables
+      // $variables['seller_calculation_form'] = \Drupal::formBuilder()->getForm('Drupal\seller_calculation\Form\FirstForm');
+    // }
+
+    // Attach the controller output to node 1722.
+    if ($variables['node']->id() == 1842) {
+      // Call the controller method and store its output.
+      $controller = new \Drupal\seller_calculation\Controller\ThankYouController();
+      $variables['seller_calculation_thankyou'] = $controller->thankYou();
+    }
+  } 
+
+
+
+
+
+function seller_calculation_page_attachments(array &$attachments) {
+  
+   // Attach the custom JavaScript library
+   $attachments['#attached']['library'][] = 'seller_calculation/seller_calculation_js';
+
+
+   $current_path = \Drupal::service('path.current')->getPath();
+
+    // Only track page views for the specific path /seller-fee-calculation.
+    if ($current_path == '/seller-fee-calculation') {
+     // Get the database connection.
+     $connection = Database::getConnection();
+ 
+     // Check if the page is already in the table.
+     $query = $connection->select('page_views', 'pv')
+       ->fields('pv', ['id', 'views'])
+       ->condition('path', $current_path)
+       ->execute()
+       ->fetchAssoc();
+ 
+     if ($query) {
+       // Update view count if the page is already in the table.
+       $connection->update('page_views')
+         ->fields([
+           'views' => $query['views'] + 1,
+           'last_viewed' => REQUEST_TIME,
+         ])
+         ->condition('id', $query['id'])
+         ->execute();
+     } else {
+       // Insert a new record if the page is not found in the table.
+       $connection->insert('page_views')
+         ->fields([
+           'path' => $current_path,
+           'views' => 1,
+           'last_viewed' => REQUEST_TIME,
+         ])
+         ->execute();
+     }
+    }
+    
+    
+    
+    // --------------------------meta descripton set for /whatsapp-widget ---------
+    $path = \Drupal::service('path.current')->getPath();
+    $alias = \Drupal::service('path_alias.manager')->getAliasByPath($path);
+
+    if ($alias != '/whatsapp-widget') {
+      return;
+    }
+    
+    $metatag = [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'description',
+        'content' => t('Discover the power of Ginesys&#39; WhatsApp Widget! Elevate customer interactions, boost sales, and simplify communication. Transform your retail experience now!'),
+      ],
+    ];
+
+    $attachments['#attached']['html_head'][] = [$metatag, 'description'];
+  // ------------------------ /meta descripton end-----------
+
+
+}
+
+  function seller_calculation_mail($key, &$message, $params) {
+    switch ($key) {
+        case 'form_submission':
+            $message['subject'] = $params['subject'];
+            $message['body'][] = $params['message'];
+            break;
+    }
+  }
+
+
+  /**
+ * Implements hook_form_alter() to populate UTM parameters in Webform.
+ */
+ 
+  // ------------------------ UTM tracker in webform-----------
+    /**
+     * Retrieve UTM parameters from cookies.
+     */
+    function seller_calculation_get_utm_data() {
+      $utm_keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+      $utm_data = [];
+    
+      foreach ($utm_keys as $key) {
+        $utm_data[$key] = $_COOKIE[$key] ?? NULL;
+      }
+    
+      return array_filter($utm_data);
+    }
+    
+    /**
+     * Store UTM data in database.
+     */
+    function seller_calculation_store_utm_data() {
+      $utm_data = utm_tracker_get_utm_data();
+    
+      if (!empty($utm_data)) {
+        $connection = \Drupal::database();
+        $schema = $connection->schema();
+    
+        // Check if table exists before inserting data
+        if ($schema->tableExists('utm_tracker_data')) {
+          $connection->insert('utm_tracker_data')
+            ->fields([
+              'uid' => \Drupal::currentUser()->id(),
+              'utm_source' => $utm_data['utm_source'] ?? NULL,
+              'utm_medium' => $utm_data['utm_medium'] ?? NULL,
+              'utm_campaign' => $utm_data['utm_campaign'] ?? NULL,
+              'utm_term' => $utm_data['utm_term'] ?? NULL,
+              'utm_content' => $utm_data['utm_content'] ?? NULL,
+              'created' => \Drupal::time()->getRequestTime(),
+            ])
+            ->execute();
+        }
+      }
+    }
+    
+    /**
+     * Implements hook_form_alter() to populate UTM parameters in Webform.
+     */
+    function seller_calculation_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+      // Apply to all webform submissions or a specific one
+      if ((strpos($form_id, 'webform_submission') === 0 || $form_id === 'ask_for_demo_new') && isset($form['elements'])) {
+        $utm_data = seller_calculation_get_utm_data();
+        
+        foreach ($utm_data as $key => $value) {
+          if (isset($form['elements'][$key])) {
+            $form['elements'][$key]['#default_value'] = $value;
+          }
+        }
+      }
+    }
+
+  // ------------------------ /UTM tracker in webform-----------
+
+

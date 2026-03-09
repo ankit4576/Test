@@ -1,0 +1,7 @@
+name: 'Seller Calculation'
+type: module
+core_version_requirement: ^10
+description: 'Dynamically populate taxonomy terms in Webforms for seller calculations.'
+package: Custom
+dependencies:
+  - drupal:taxonomy

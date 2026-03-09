@@ -1,0 +1,43 @@
+<?php
+
+use Drupal\webform\WebformSubmissionInterface;
+
+function webform_otp_twilio_webform_submission_validate(WebformSubmissionInterface $submission, $webform, &$errors) {
+  $phone = $submission->getData('phone');
+  $otp_entered = $submission->getData('otp_code');
+
+  $store = \Drupal::service('user.private_tempstore')->get('webform_otp_twilio');
+  $stored_data = $store->get('otp_' . $phone);
+
+  if (empty($stored_data)) {
+    $errors['otp_code'] = 'No OTP found for this phone number. Please resend OTP.';
+    return;
+  }
+
+  // Check if OTP expired (5 minutes = 300 seconds)
+  if (time() - $stored_data['timestamp'] > 300) {
+    $errors['otp_code'] = 'OTP expired. Please request a new one.';
+    return;
+  }
+
+  // Verify entered OTP
+  if ($otp_entered != $stored_data['code']) {
+    $errors['otp_code'] = 'Invalid OTP entered. Please try again.';
+  }
+}
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function webform_otp_twilio_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  //   \Drupal::messenger()->addMessage('Form ID: ' . $form_id);
+  //   if (isset($form['#webform_id'])) {
+  //     \Drupal::messenger()->addMessage('Webform ID: ' . $form['#webform_id']);
+  //   }
+
+  if (isset($form['#webform_id']) && $form['#webform_id'] === 'gst_ask_for_demo') {
+    $form['#attached']['library'][] = 'webform_otp_twilio/webform_otp_twilio';
+  }
+}

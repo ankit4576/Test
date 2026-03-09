@@ -1,0 +1,3 @@
+services:
+  hsn_calculator.data_service:
+    class: Drupal\hsn_calculator\Service\HsnDataService

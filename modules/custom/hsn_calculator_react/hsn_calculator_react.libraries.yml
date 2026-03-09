@@ -1,0 +1,11 @@
+react_calculator:
+  version: 1.x
+  css:
+    theme:
+      build/assets/index-HtCBjdb6.css: {}
+      build/assets/calculator.css: {}
+  js:
+    build/assets/index-CHjrEEJB.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

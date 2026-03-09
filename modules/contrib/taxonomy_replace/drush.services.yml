@@ -1,0 +1,6 @@
+services:
+  taxonomy_replace.command:
+    class: \Drupal\taxonomy_replace\Command\TaxonomyReplaceCommand
+    arguments: ['@taxonomy_replace.replacer']
+    tags:
+      - { name: drush.command }

@@ -1,0 +1,14 @@
+name: Webform Validation
+description: 'Add validation rules to Webforms.'
+package: 'Webform'
+
+type: module
+core_version_requirement: ^10.3 || ^11.0
+
+dependencies:
+  - 'webform:webform'
+
+# Information added by Drupal.org packaging script on 2024-12-12
+version: '2.0.0'
+project: 'webform_validation'
+datestamp: 1734031236

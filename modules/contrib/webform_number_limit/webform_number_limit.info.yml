@@ -1,0 +1,13 @@
+name: Webform Number Limit
+type: module
+description: Allows webforms with a number element to have submission limits based on the sum of those numbers.
+package: Webform
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - webform:webform
+  - webform:webform_options_limit
+
+# Information added by Drupal.org packaging script on 2025-06-03
+version: '1.0.0'
+project: 'webform_number_limit'
+datestamp: 1748948854

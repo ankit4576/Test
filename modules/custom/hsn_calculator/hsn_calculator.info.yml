@@ -1,0 +1,5 @@
+name: 'HSN Calculator'
+type: module
+description: 'A module to calculate GST based on HSN code with auto-suggestion.'
+package: Custom
+core_version_requirement: ^9 || ^10

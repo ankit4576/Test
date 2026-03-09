@@ -1,0 +1,7 @@
+webform_otp_twilio.send:
+  path: '/webform/send-otp'
+  defaults:
+    _controller: '\Drupal\webform_otp_twilio\Controller\WebformOtpController::sendOtp'
+  requirements:
+    _permission: 'TRUE'
+  methods: [POST]

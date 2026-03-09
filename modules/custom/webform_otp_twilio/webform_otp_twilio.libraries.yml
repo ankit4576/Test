@@ -1,0 +1,6 @@
+webform_otp_twilio:
+  js:
+    js/webform_otp_twilio.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

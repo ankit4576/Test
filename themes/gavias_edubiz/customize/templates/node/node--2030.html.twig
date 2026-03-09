@@ -1,0 +1,40 @@
+{%
+  set classes = [
+    'node',
+    'node-detail',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+  ]
+%}
+
+
+{{ content }}
+
+
+{# {% if hsn_calculator_form %} #}
+    <div class="container">
+        <div class="custom-container">
+          {# {{ hsn_calculator_form }} #}
+        </div>
+        <div class="custom-container auto-complete-data">
+         {# {{ form.my_autocomplete_field }} #}
+        </div>        
+    </div>
+
+  <div class="hsn-fee-footer-note">
+      <div class="container">
+          <div class="custom-container">
+              <p><strong>Note:</strong></p>
+              <p style="padding-left: 15px;">The HSN codes, associated product descriptions, and applicable GST rates have been sourced from the CBIC website (<a href="https://cbic-gst.gov.in/gst-goods-services-rates.html">https://cbic-gst.gov.in/gst-goods-services-rates.html</a>).</p>
+              </br>
+              <p><strong>Disclaimer:</strong></p>
+              <p style="padding-left: 15px;">This GST calculator is provided by a third-party website for informational purposes only and may not be exhaustive or fully up to date. Some items may attract Cess in addition to GST. For accurate and official information, please refer to GST notifications or the Tax Information Portal (https://taxinformation.cbic.gov.in/) or consult a tax professional.</p>
+          </div>
+      </div>
+  </div>
+
+{# {% endif %} #}

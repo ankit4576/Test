@@ -1,0 +1,343 @@
+/* auto complete data  */
+body:has(.hsn-calculator-form) .ui-widget.ui-widget-content {
+  position: fixed !important;
+    border-radius: 7px;
+    padding: 0px;
+    max-width: 750px;
+    max-height: 300px;
+    overflow-y: scroll;
+    /* transform: translateX(-50%); */
+}
+body:has(.hsn-calculator-form) .ui-widget.ui-widget-content li:nth-child(even){
+ background-color: #fff;
+ padding: 0 5px !important;
+ font-size: 14px;
+}
+body:has(.hsn-calculator-form) .ui-widget.ui-widget-content li:nth-child(odd){
+ background-color: #eee;
+ padding: 0 5px !important;
+ font-size: 14px;
+}
+body:has(.hsn-calculator-form) .ui-widget.ui-widget-content li a {
+  font-size: 14px;
+  line-height: 16px;
+}
+
+/* form css  */
+.search-by-field {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 30px;
+}
+.search-by-field legend {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+    width: auto;
+    float: left;
+}
+.search-by-field .fieldset-wrapper #edit-search-mode {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.search-by-field label {
+    font-size: 14px !important;
+    font-weight: bold;
+    color: #000;
+}
+.search-by-field label::before {
+   left: 7px !important;
+    top: 2px !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+.search-by-field label::after {
+    width: 12px !important;
+    height: 12px !important;
+    background: #15554F !important;
+    top: 6px !important;
+    left: 11px  !important;
+}
+.whole-section-wrapper.row {
+    padding-top: 30px;
+}
+.whole-section-wrapper label {
+  font-size: 16px;
+  font-weight: bold;
+  color: rgb(101, 113, 132);
+  min-width: 150px;
+}
+.whole-section-wrapper .js-form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.whole-section-wrapper input,
+.whole-section-wrapper select{
+  min-width: 250px;
+  max-width: 250px;
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  -o-transition: border-color ease-in-out 0.15s,box-shadow ease-in-out 0.15s;
+  transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+}
+.hsn-fee-footer-note {
+  background: #f2f2f2;
+  padding: 15px;
+  margin-top: 30px;
+  color: red;
+}
+.hsn-fee-footer-note p a {
+  color: red;
+}
+.hsn-calculator-form .form-submit {
+    display: block;
+    margin: auto;
+    width: 150px;
+    margin-top: 30px;
+    background-color: #60b031 !important;
+    color: #fff !important;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #65cb00 !important;
+    border-radius: 30px;
+    margin: 20px auto;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.hsn-calculator-form .form-submit:hover {
+  color: #60b031 !important;
+  border-color: #60b031;
+  border-radius: 30px;
+  background-color: #fff !important;
+}
+/* -----------poup form----------------  */
+.hsn-lead-popup-form label{
+    font-size: 16px;
+  font-weight: bold;
+  color: rgb(101, 113, 132);
+  min-width: 150px;
+}
+.hsn-lead-popup-form .js-form-item {
+  margin-bottom: 20px;
+}
+.hsn-lead-popup-form .js-form-item input[type="text"],
+.hsn-lead-popup-form .js-form-item input[type="email"],
+.hsn-lead-popup-form .js-form-item input[type="tel"] {
+  min-width: 250px;
+  max-width: 250px;
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  -o-transition: border-color ease-in-out 0.15s,box-shadow ease-in-out 0.15s;
+  transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+}
+.hsn-lead-popup-form .form-submit {
+    margin: 0 !important;
+    margin-top: 10px !important;
+    width: 150px;
+    background-color: #60b031 !important;
+    color: #fff !important;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #65cb00 !important;
+    border-radius: 30px;
+    margin: 20px auto;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.hsn-lead-popup-form .form-submit:hover {
+  color: #60b031 !important;
+  border-color: #60b031;
+  border-radius: 30px;
+  background-color: #fff !important;
+}
+.hsn-lead-popup-form {
+  position: relative;
+  padding: 5px;
+}
+
+.hsn-lead-popup-form #edit-submit.form-submit {
+  margin-left: 120px !important;
+}
+.hsn-lead-popup-form #edit-cancel.form-submit {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 30px;
+  height: 30px;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding: 2px 2px;
+  border-color: #ccc;
+}
+.hsn-lead-popup-form .description {
+  font-size: 12px;
+  line-height: 1.3em;
+  padding-left: 23px;
+}
+.path-hsn-calculator .modal-content {
+  max-width: 470px;
+  padding: 25px;
+}
+
+/* ------------display table---------  */
+.gst-result-table tr {
+  border-bottom: 1px solid #ddd;
+}
+.gst-result-table, 
+.gst-result-table th, 
+.gst-result-table td {
+    border: 0;
+}
+.gst-result-table table th {
+    color: #000;
+}
+.gst-result-table table td, 
+.gst-result-table table th {
+    padding: 2px 0px;
+}
+.gst-result-table td {
+    word-wrap: break-word;
+}
+.gst-result-table tr:hover {
+    background-color: #f1f1f1;
+}
+.gst-result-table td:last-child, 
+.gst-result-table th:last-child {
+    text-align: right;
+    min-width: 80px;
+}
+.hsn-thankyou {
+  padding: 40px 0;
+}
+.hsn-fee-url {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.hsn-fee-url a{
+    display: block;
+    margin: auto;
+    width: 230px;
+    margin-top: 30px;
+    background-color: #60b031 !important;
+    color: #fff !important;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #65cb00 !important;
+    border-radius: 30px;
+    margin: 20px auto;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.hsn-fee-url a:hover {
+  color: #60b031 !important;
+  border-color: #60b031;
+  border-radius: 30px;
+  background-color: #fff !important;
+}
+.user-submitted-info {
+  min-height: 260px;
+}
+.thankyou-new-footer-content {
+  margin-top: 50px;
+}
+.hsn-fee-breakdown .table-header {
+    color: #73C045;
+    margin-top: 0;
+}
+.hsn-fee-breakdown table td, 
+.hsn-fee-breakdown table th {
+    padding: 2px 0px;
+}
+.gst-result-table  tbody tr:last-child {
+    color: #73C045;
+    font-weight: bold;
+    border: 0;
+}
+.user-submitted-inner p {
+    margin-bottom: 10px;
+}
+.thankyou-new-footer-content.gst-calculator {
+  text-align: left;
+}
+.notes-section {
+    margin-bottom: 20px;
+}
+@media screen and (max-width: 767px) {
+  .hsn-lead-popup-form #edit-submit.form-submit {
+    margin-left: 20%!important;
+  }
+  .hsn-lead-popup-form .js-form-item {
+    margin-bottom: 7px;
+  }
+  .hsn-lead-popup-form .form-submit {
+    margin-top: 20px !important;
+  }
+  .search-by-field {
+    display: block;
+  }
+  .search-by-field legend {
+    float: unset;
+  }
+  .whole-section-wrapper .js-form-item {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .whole-section-wrapper input, .whole-section-wrapper select {
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .inner-section-second .js-form-item-place-of-supply {
+    margin-top: 10px;
+  }
+  body:has(.hsn-calculator-form) .ui-widget.ui-widget-content {
+  position: fixed !important;
+    border-radius: 7px;
+    padding: 0px;
+    max-width: 92%;
+    max-height: 350px;
+  }
+  .hsn-lead-popup-form .js-form-item input[type="text"], 
+  .hsn-lead-popup-form .js-form-item input[type="email"], 
+  .hsn-lead-popup-form .js-form-item input[type="tel"] {
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .hsn-thankyou .user-submitted-info {
+    width: 90%;
+    margin: auto;
+    margin-bottom: 30px;
+  }
+  .hsn-thankyou .user-submitted-inner h2 {
+    text-align: left;
+  }
+  .hsn-thankyou {
+    padding-bottom: 0;
+  }
+  .notes-right {
+    padding-left: 0px;
+    padding-right: 0px;
+    padding-left: 20px;
+  }
+}

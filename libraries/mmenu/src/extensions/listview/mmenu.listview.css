@@ -1,0 +1,36 @@
+.mm-menu_listview-justify .mm-panels > .mm-panel {
+  display: flex;
+  flex-direction: column;
+}
+.mm-menu_listview-justify .mm-panels > .mm-panel:after {
+  content: none;
+  display: none;
+}
+.mm-menu_listview-justify .mm-panels > .mm-panel .mm-listview {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.mm-menu_listview-justify .mm-panels > .mm-panel .mm-listitem {
+  flex: 1 0 auto;
+  min-height: 50px; /* for Safari :( */
+}
+.mm-menu_listview-justify .mm-panels > .mm-panel .mm-listitem__text {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.mm-listview_inset {
+  list-style: inside disc;
+  width: 100%;
+  padding: 0 30px 15px 30px;
+  margin: 0;
+}
+.mm-listview_inset .mm-listitem {
+  padding: 5px 0;
+}/*# sourceMappingURL=mmenu.listview.css.map */

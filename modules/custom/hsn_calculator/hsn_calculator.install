@@ -1,0 +1,126 @@
+<?php
+
+/**
+ * @file
+ * Install file for hsn_calculator module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function hsn_calculator_schema() {
+
+  $schema = [];
+
+  // Leads table
+  $schema['hsn_leads'] = [
+    'description' => 'Stores leads from the HSN calculator popup form.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+      ],
+      'name' => [
+        'type' => 'varchar',
+        'length' => 100,
+        'not null' => TRUE,
+      ],
+      'email' => [
+        'type' => 'varchar',
+        'length' => 150,
+        'not null' => TRUE,
+      ],
+      'mobile' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+      ],
+      'company' => [
+        'type' => 'varchar',
+        'length' => 100,
+        'not null' => False,
+      ],
+      'privacy_consent' => [
+        'type' => 'int',
+        'size' => 'tiny',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => '1 = User agreed to Privacy Policy, 0 = not agreed.',
+      ],
+      'created' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  // UTM tracker table
+  $schema['hsn_utm_tracker'] = [
+    'description' => 'Stores UTM tracking data linked to HSN calculator leads.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+      ],
+      'uid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+        'default' => 0,
+      ],
+      'lead_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+      ],
+      'utm_source' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_medium' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_campaign' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_term' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'utm_content' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+      ],
+      'created' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'lead_id' => ['lead_id'],
+      'uid' => ['uid'],
+    ],
+    'foreign keys' => [
+      'lead' => [
+        'table' => 'hsn_leads',
+        'columns' => ['lead_id' => 'id'],
+      ],
+    ],
+  ];
+
+  return $schema;
+}

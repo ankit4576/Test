@@ -1,0 +1,111 @@
+<?php
+
+use Drupal\Core\Database\Database;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_mail().
+ */
+function retail_mrp_calculator_mail($key, &$message, $params) {
+  if ($key === 'form_submission') {
+    $message['subject'] = $params['subject'];
+    $message['body'][] = $params['message'];
+  }
+}
+
+/**
+ * Get UTM parameters from cookies.
+ */
+function retail_mrp_calculator_get_utm_data() {
+  $utm_keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  $utm_data = [];
+
+  foreach ($utm_keys as $key) {
+    if (!empty($_COOKIE[$key])) {
+      $utm_data[$key] = $_COOKIE[$key];
+    }
+  }
+
+  return $utm_data;
+}
+
+/**
+ * Store UTM data in database for a lead.
+ */
+function retail_mrp_calculator_store_utm_data($lead_id = NULL) {
+  $utm_data = retail_mrp_calculator_get_utm_data();
+  if (empty($utm_data)) {
+    return;
+  }
+
+  $connection = Database::getConnection();
+  if (!$connection->schema()->tableExists('retail_mrp_utm_tracker')) {
+    return;
+  }
+
+  $connection->insert('retail_mrp_utm_tracker')
+    ->fields([
+      'uid'          => \Drupal::currentUser()->id(),
+      'lead_id'      => $lead_id,
+      'utm_source'   => $utm_data['utm_source'] ?? NULL,
+      'utm_medium'   => $utm_data['utm_medium'] ?? NULL,
+      'utm_campaign' => $utm_data['utm_campaign'] ?? NULL,
+      'utm_term'     => $utm_data['utm_term'] ?? NULL,
+      'utm_content'  => $utm_data['utm_content'] ?? NULL,
+      'created'      => \Drupal::time()->getRequestTime(),
+    ])
+    ->execute();
+}
+
+/**
+ * Implements hook_form_alter().
+ * Injects hidden UTM fields into the Retail lead popup form.
+ */
+function retail_mrp_calculator_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id !== 'retail_lead_popup_form') {
+    return;
+  }
+
+  $utm_data = retail_mrp_calculator_get_utm_data();
+  foreach ($utm_data as $key => $value) {
+    if (!isset($form[$key])) {
+      $form[$key] = [
+        '#type' => 'hidden',
+        '#default_value' => $value,
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ * Attaches calculator form and thank-you output to specific nodes.
+ */
+function retail_mrp_calculator_preprocess_node(array &$variables) {
+
+  if (empty($variables['node'])) {
+    return;
+  }
+
+  $node = $variables['node'];
+
+  /**
+   * CALCULATOR PAGE
+   * Replace NODE ID with your Retail calculator page node ID
+   */
+  if ($node->id() == 2070) {
+    $variables['retail_mrp_calculator_form'] =
+      \Drupal::formBuilder()->getForm('Drupal\retail_mrp_calculator\Form\RetailMrpCalculatorForm');
+  }
+
+  /**
+   * THANK YOU PAGE
+   * Replace NODE ID with your Retail thank-you page node ID
+   */
+  if ($node->id() == 2071) {
+    $controller = \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition('Drupal\retail_mrp_calculator\Controller\RetailMrpThankYouController');
+
+    $variables['retail_mrp_calculator_thankyou'] = $controller->content();
+  }
+}

@@ -1,0 +1,5 @@
+retail_mrp.styles:
+  css:
+    theme:
+      css/retail_mrp_calculator.css: {}
+

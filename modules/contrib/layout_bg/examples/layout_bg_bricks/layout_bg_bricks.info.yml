@@ -1,0 +1,12 @@
+name: Layout BG Bricks
+description: "Provides an example of how to extend existing layouts to include a background region."
+package: Layout
+type: module
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - layout_bg:layout_bg
+
+# Information added by Drupal.org packaging script on 2024-07-05
+version: '8.x-1.4'
+project: 'layout_bg'
+datestamp: 1720204586

@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for taxonomy_replace.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\taxonomy\TermInterface;
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_entity_type_build().
+ */
+function taxonomy_replace_entity_type_build(array &$entity_types) {
+  // Add a custom entity form and link template.
+  $entity_types['taxonomy_term']->setFormClass('replace', '\Drupal\taxonomy_replace\Form\TaxonomyReplaceForm');
+  $entity_types['taxonomy_term']->setLinkTemplate('replace', '/taxonomy/term/{taxonomy_term}/replace');
+}
+
+/**
+ * Implements hook_entity_operation().
+ */
+function taxonomy_replace_entity_operation(EntityInterface $entity) {
+  $operations = [];
+  if ($entity instanceof TermInterface) {
+    $account = \Drupal::currentUser();
+    $access_result = AccessResult::allowedIfHasPermission($account, 'replace taxonomy terms')
+      ->andIf($entity->access('delete', $account, TRUE));
+
+    if ($access_result->isAllowed()) {
+      $destination = \Drupal::destination();
+      $operations['replace'] = [
+        'title' => t('Replace'),
+        'url' => $entity->toUrl('replace')->mergeOptions(
+          ['query' => $destination->getAsArray()]
+        ),
+        'weight' => 99,
+      ];
+    }
+  }
+
+  return $operations;
+}

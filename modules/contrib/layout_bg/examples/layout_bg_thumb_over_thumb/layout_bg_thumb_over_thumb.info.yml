@@ -1,0 +1,13 @@
+name: Layout BG Thumb-Over-Thumb
+description: "Provides an example of a cool image effect using Layout BG."
+package: Layout
+type: module
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - layout_bg:layout_bg
+  - drupal:media
+
+# Information added by Drupal.org packaging script on 2024-07-05
+version: '8.x-1.4'
+project: 'layout_bg'
+datestamp: 1720204586

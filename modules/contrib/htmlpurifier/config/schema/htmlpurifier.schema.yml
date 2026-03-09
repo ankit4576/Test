@@ -1,0 +1,14 @@
+filter_settings.htmlpurifier:
+  type: mapping
+  label: 'HTML Purifier filtering.'
+  mapping:
+    htmlpurifier_configuration:
+      type: string
+      label: 'Configuration of HTMLPurifier'
+htmlpurifier.settings:
+  type: config_object
+  label: 'HTML Purifier settings'
+  mapping:
+    cache_serializer_path:
+      type: string
+      label: 'Absolute path with no trailing slash to store serialized definitions.'

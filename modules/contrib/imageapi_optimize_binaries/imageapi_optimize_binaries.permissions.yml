@@ -1,0 +1,3 @@
+configure imageapi_optimize_binary paths:
+  title: 'Configure Image Optimize Binary paths'
+  restrict access: true

@@ -1,0 +1,6 @@
+retail_mrp_calculator.form:
+  title: 'Retail MRP Calculator'
+  description: 'Calculate MRP and profit margins'
+  route_name: retail_mrp_calculator.form
+  parent: system.admin_config
+  weight: 12

@@ -1,0 +1,11 @@
+name: Next And Previous Link
+type: module
+description: Next and previous link on detail page.
+core_version_requirement: ^8 || ^9 || ^10 |  ^11
+dependencies:
+  - drupal:node
+
+# Information added by Drupal.org packaging script on 2024-08-10
+version: '11.0.2'
+project: 'nextpre'
+datestamp: 1723309294

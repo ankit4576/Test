@@ -1,0 +1,347 @@
+
+/* Seller form  */
+form.seller-calculation-form .js-form-item {
+    margin-bottom: 20px;
+}
+form.seller-calculation-form .js-form-item.form-disabled {
+    opacity: 0.7;
+}
+form.seller-calculation-form .js-form-item label,
+.second-form-section-wrapper .js-form-item label{
+    font-size: 16px;
+    min-width: 150px;
+}
+form.seller-calculation-form .js-form-item select, 
+form.seller-calculation-form .js-form-item input {
+    min-width: 250px;
+    max-width: 250px;
+    height: 34px;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #555;
+    background-color: #fff;
+    background-image: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+    -o-transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+    transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+}
+form.seller-calculation-form .second-form-section-wrapper .js-form-item input {
+    max-width: unset;
+}
+form.seller-calculation-form .form-actions,
+form.seller-calculation-form .js-form-submit {
+    display: block;
+    text-align: center;
+}
+form.seller-calculation-form input[type="submit"],
+.second-form-button-section input[type="submit"] {
+    background-color: #60b031 !important;
+    color: #fff !important;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: 2px solid #65cb00 !important;
+    border-radius: 50px;
+    margin: 20px auto;
+    cursor: pointer;
+    transition: background-color 0.3s;
+   
+}
+form.seller-calculation-form input[type="submit"]:hover,
+.second-form-button-section input[type="submit"]:hover {
+    background-color: #fff !important;
+    color: #65cb00 !important;
+    border: 2px solid #65cb00 !important;
+    border-radius: 50px;
+}
+form.seller-calculation-form .form-item-selling-price div {
+    display: flex;
+    justify-content: end;
+}
+form.seller-calculation-form .form-item-selling-price div p {
+    width: 277px;
+    font-size: 14px;
+    line-height: 18px;
+}
+.second-form-button-section input[type="submit"] {
+    margin-right: 15px;
+}
+.seller-fee-text p{
+    margin-bottom: 15px;
+}
+.seller-fee-text .form-heading{
+    margin-bottom: 30px;
+}
+/* second form  */
+.second-form-section-wrapper .js-form-item input {
+    max-width: 100%;
+    width: 100%;
+}
+.second-form-section-wrapper .js-form-item label {
+    display: grid;
+    margin-top: 15px;
+}
+.second-form-section-wrapper .form-item-privacy-policy {
+    display: flex;
+    margin-top: 15px;
+}
+.second-form-section-wrapper .form-item-privacy-policy label {
+    display: none;
+}
+.second-form-section-wrapper .form-item-privacy-policy input {
+    width: 15px;
+    height: 15px !important;
+    min-width: 15px !important;
+    margin-right: 10px;
+    margin-top: 7px;
+}
+.second-form-button-section {
+    text-align: center;
+}
+/* .second-form-button-section input[type="submit"]{
+    margin-right: 15px !important;
+} */
+.seller-thankyou-template .custom-note {
+    margin: 30px 0 20px 20px;
+}
+
+
+/* Modal overlay */
+.modal-overlay {
+    /* display: none;  */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000; /* Ensure it's above other elements */
+  }
+  
+  /* Modal content container */
+  .modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 500px;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1001; /* Above the overlay */
+    border-radius: 8px;
+    overflow: auto;
+  }
+  
+  /* Close button for the modal */
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  
+  .modal-close:hover {
+    color: red;
+  }
+  .custom-container {
+    max-width: 900px;
+    margin: auto;
+  }
+  .seller-fee-footer-note {
+    background: #f2f2f2;
+    padding: 15px;
+    color: red;
+}
+.seller-fee-breakdown table td,
+.seller-fee-breakdown table th {
+    padding: 2px 0px;
+}
+.seller-fee-breakdown table th {
+    color: #000;
+}
+.seller-fee-url {
+    padding-top: 10px;
+    text-align: center;
+    margin: 20px 0;
+}
+.seller-fee-url a,
+.ask-demo-fee-url a {
+    text-decoration: none;
+    background-color: #64b234;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.seller-fee-url a:hover,
+.seller-fee-url a:active,
+.seller-fee-url a:focus,
+.ask-demo-fee-url a:hover,
+.ask-demo-fee-url a:active,
+.ask-demo-fee-url a:focus {
+    color: #fff;
+}
+.seller-fee-url a button {
+    background-color: #64b234; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif; 
+    font-size: 16px; 
+    border-radius: 20px; 
+    cursor: pointer;
+}
+
+.ask-demo-fee-url {
+    margin-top: 20px;
+}
+.thankyou-new-footer-content {
+    text-align: center;
+    margin: 15px 0 30px 0;
+    background: #F1F9EC;
+    padding: 30px 15px 40px 15px;
+    border-radius: 30px;
+}
+
+/* .seller-thankyou {    
+    background: #fafafa;
+    border-radius: 5px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+} */
+ /* ===================== Seller visitors =============  */
+  /* Table Styling */
+/* .seller-calculation-table {
+    width: 100%;
+    border-collapse: collapse; 
+    margin: 20px 0;
+} */
+
+/* .seller-calculation-table th, 
+.seller-calculation-table td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+} */
+.seller-calculation-table,
+.seller-calculation-table th,
+.seller-calculation-table td {
+    border: 0;
+}
+.seller-calculation-table tr {
+    border-bottom: 1px solid #ddd;
+}
+.seller-calculation-table tbody tr:last-child {
+    border: 0;
+}
+.seller-calculation-table {
+    margin-bottom: 0;
+}
+/* .seller-calculation-table th {
+    background-color: #f2f2f2; 
+    font-weight: bold;
+} */
+
+/* .seller-calculation-table tr:nth-child(even) {
+    background-color: #f9f9f9; 
+} */
+
+.seller-calculation-table tr:hover {
+    background-color: #f1f1f1; /* Hover effect for rows */
+}
+
+.seller-calculation-table td {
+    word-wrap: break-word; /* Ensures content fits within cells */
+}
+
+.seller-calculation-table td:last-child,
+.seller-fee-breakdown table th:last-child {
+    text-align: right; /* Right-align values */
+    min-width: 80px;
+}
+.seller-calculation-table.visitor td:last-child {
+    text-align: left; /* Right-align values */
+}
+.seller-calculation-table tbody tr:last-child {
+    color:#73C045 ;
+    font-weight: bold;
+}
+/* download csv button  */
+.csv-download {
+    text-align: right;
+}
+.csv-download a {
+    color: #65cb00;
+}
+.seller-thankyou-center {
+    justify-content: center;
+}
+.seller-thankyou-template .seller-thankyou {
+    display: flex;
+    gap: 20px;
+}
+.user-submitted-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F1F9EC;
+    border-radius: 15px;
+    padding: 20px;
+}
+.user-submitted-inner h2,
+.seller-fee-breakdown .table-header {
+    color: #73C045;
+    margin-top: 0;
+}
+.seller-thankyou-template {
+    margin-top: 40px;
+}
+
+@media screen and (max-width: 767px) {
+    form.seller-calculation-form .js-form-item label{
+       display: grid;
+    }
+    form.seller-calculation-form .js-form-item select, form.seller-calculation-form .js-form-item input {
+        width: 350px;
+        max-width: unset;
+    }
+    .modal-content {
+        width: 85%;
+    }
+    form.seller-calculation-form input[type="submit"] {
+        padding: 10px 22px;
+    }
+    form.seller-calculation-form .form-item-selling-price div {
+        justify-content: start;
+    }
+    .seller-thankyou-center {
+        padding-top: 80px;
+    }
+    .seller-thankyou-center .gsc-heading  h2.title {
+        text-align: center;
+    }
+    .seller-thankyou-template .seller-thankyou {
+        display: block;
+    }
+    .user-submitted-info {
+        width: 90%;
+        margin: auto;
+        margin-bottom: 60px;
+    }
+    .seller-thankyou-template .custom-note {
+        margin-left: 0;
+    }
+    .user-submitted-inner h2, .seller-fee-breakdown .table-header {
+        text-align: center;
+    }
+}

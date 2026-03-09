@@ -1,0 +1,104 @@
+<?php
+
+/**
+ * @file
+ * This is the Related Nodes Block module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Template\Attribute;
+use Drupal\Core\Url;
+use Drupal\related_nodes_block\Module;
+
+/**
+ * Implements hook_help().
+ */
+function related_nodes_block_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.related_nodes_block':
+      $output = '<h3>' . t('About') . '</h3>';
+      $output .= '<p>'
+          . t('The <a href=":ph2" target="_blank">@ph1</a> module provides nodes blocks that are related to the node that they are displayed on, related by Content Type.',
+              ['@ph1' => Module::LABEL, ':ph2' => Module::MODULE_WEBPAGE])
+          . '</p>';
+      $output .= '<dl>';
+      $output .= '<h3>' . t('How to use') . '</h3>';
+      $output .= '<dd>' . t('Follow these steps:') . '</dd>';
+      $output .= '<dt>' . t('1. Add Block') . '</dt>';
+      $output .= '<dd>' . t('Go to <a href=":blocks" target="_blank">Block Layout</a> page. Click "Place block" against the region you want to place the block in. On the "Place block" panel, search for "Related Content Block" (without quotes), and click "Place block" button against it.', [':blocks' => Url::fromRoute('block.admin_display')->toString()]) . '</dd>';
+      $output .= '<dt>' . t('2. Configure Block') . '</dt>';
+      $output .= '<dd>';
+      $output .= '&bullet; ' . t('Select "Filter" options.');
+      $output .= '<br>&bullet; ' . t('Select "Display" options.');
+      $output .= '<br>&bullet; ' . t('Select "Visibility" options.');
+      $output .= '<br>&bullet; ' . t('Click "Save block" and you are done.');
+      $output .= '</dd>';
+      $output .= '</dl>';
+      return $output;
+  }
+}
+
+/**
+ * Returns an array of attributes for a rendereable element.
+ *
+ * This generated from input plain-text. Does not include the wrapping
+ * '#attributes' key.
+ *
+ * @param string $newline_text
+ *   A string containing attributes on a new line of the format:
+ *   - attr-1|attr-1-val-1\n
+ *   - attr-2|attr-2-val-1\n
+ *   - attr-1|attr-2-val-2.
+ *
+ * @return array
+ *   An associative array of attributes.
+ *   Above example returns:
+ *   ['attr-1' => ['attr-1-val-1', 'attr-1-val-2'],
+ *    'attr-2' => ['attr-2-val-1'],]
+ */
+function related_nodes_block_text2attr($newline_text) {
+  $attributes = [];
+
+  $lines = preg_split("/\r\n|\n|\r/", $newline_text);
+
+  foreach ($lines as $line) {
+    $line = trim($line);
+    $items = explode('|', $line, 2);
+    if (count($items) < 2
+      or empty($key = trim($items[0], " \t\n\r\0\x0B\""))
+      or empty($value = trim($items[1], " \t\n\r\0\x0B\""))) {
+      continue;
+    }
+
+    // Replacing excess whitespaces with single '-'.
+    $key = preg_replace('/\s+/', '-', $key);
+    // Removing excess whitespaces.
+    $value = preg_replace('/\s+/', ' ', $value);
+
+    if (!array_key_exists($key, $attributes)) {
+      $attributes[$key] = [];
+    }
+    if (!in_array($value, $attributes[$key])) {
+      $attributes[$key][] = $value;
+    }
+  }
+
+  return $attributes;
+}
+
+/**
+ * Returns a text string of attributes from renderable attributes array.
+ *
+ * @param string|array $renderable_attributes
+ *   A string or an array (list) containing the content type(s).
+ *
+ * @return string
+ *   An associative array of attributes.
+ */
+function related_nodes_block_attr2text($renderable_attributes) {
+  if (array_key_exists('#attributes', $renderable_attributes)) {
+    $renderable_attributes = $renderable_attributes['#attributes'];
+  }
+
+  return (string) new Attribute($renderable_attributes);
+}

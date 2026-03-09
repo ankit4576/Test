@@ -1,0 +1,12 @@
+name: Related by Terms
+type: module
+core: 8.x
+core_version_requirement: ^8 || ^9
+description: 'Provides a block to show related content by taxonomy terms'
+package: Related by Terms
+configure: relatedbyterms.form
+
+# Information added by Drupal.org packaging script on 2020-06-12
+version: '8.x-2.0'
+project: 'relatedbyterms'
+datestamp: 1592005269

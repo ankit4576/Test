@@ -1,0 +1,58 @@
+hsn_calculator.form:
+  path: '/hsn-calculator-form'
+  defaults:
+    _form: '\Drupal\hsn_calculator\Form\HsnCalculatorForm'
+    _title: 'GST Calculator'
+  requirements:
+    _permission: 'access content'
+
+hsn_calculator.autocomplete:
+  path: '/hsn-calculator/autocomplete'
+  defaults:
+    _controller: '\Drupal\hsn_calculator\Controller\HsnAutocompleteController::handleAutocomplete'
+  requirements:
+    _permission: 'access content'
+
+hsn_calculator.description_autocomplete:
+  path: '/hsn-calculator/autocomplete-description'
+  defaults:
+    _controller: '\Drupal\hsn_calculator\Controller\HsnAutocompleteController::handleDescriptionAutocomplete'
+  requirements:
+    _permission: 'access content'
+
+# -----------------------------
+# SECOND FORM (Popup-style page)
+# -----------------------------
+hsn_calculator.lead_popup:
+  path: '/hsn-calculator/user-details'
+  defaults:
+    _form: '\Drupal\hsn_calculator\Form\HsnLeadPopupForm'
+    _title: 'HSN Lead Form'
+  requirements:
+    _permission: 'access content'
+
+# -----------------------------
+# THANK YOU PAGE
+# -----------------------------
+hsn_calculator.thankyou:
+  path: '/hsn-gst-calculator/thankyou'
+  defaults:
+    _controller: '\Drupal\hsn_calculator\Controller\HsnThankYouController::content'
+    _title: 'Thank You'
+  requirements:
+    _permission: 'access content'
+
+hsn_calculator.leads:
+  path: '/admin/hsn-users'
+  defaults:
+    _controller: '\Drupal\hsn_calculator\Controller\HsnLeadsController::displayTable'
+    _title: 'HSN Calculator Leads'
+  requirements:
+    _permission: 'administer site configuration'
+
+hsn_calculator.leads_csv:
+  path: '/admin/hsn-users/download-csv'
+  defaults:
+    _controller: '\Drupal\hsn_calculator\Controller\HsnLeadsController::downloadCsv'
+  requirements:
+    _permission: 'administer site configuration'
